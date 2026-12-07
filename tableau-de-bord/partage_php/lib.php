@@ -127,8 +127,8 @@ function state(PDO $db): array
         $hist[] = ['id' => $r['pub_id'], 'titre' => $r['titre'], 'canal' => $r['canal'], 'de' => $r['ancien'], 'a' => $r['nouveau'], 'par' => $r['par_nom'], 'at' => $r['le']];
     }
     $ck = [];
-    foreach ($db->query('SELECT pub_id, cle FROM controles WHERE ok = 1') as $r) {
-        $ck[$r['pub_id']][$r['cle']] = true;
+    foreach ($db->query('SELECT pub_id, cle, ok FROM controles') as $r) {
+        $ck[$r['pub_id']][$r['cle']] = (bool)$r['ok'];
     }
     return ['st' => (object)$st, 'hist' => $hist, 'ck' => (object)$ck];
 }

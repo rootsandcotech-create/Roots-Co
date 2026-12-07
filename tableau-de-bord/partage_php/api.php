@@ -25,7 +25,7 @@ $post = null;
 foreach (load_data()['posts'] ?? [] as $p) {
     if (($p['id'] ?? '') === $id) { $post = $p; break; }
 }
-if (!$post) json_out(['error' => 'Publication inconnue.'], 404);
+if (!$post && !(($b['a'] ?? '') === 'check' && in_array($id, load_data()['coches'] ?? [], true))) json_out(['error' => 'Élément inconnu.'], 404);
 
 $a = (string)($b['a'] ?? '');
 if ($a === 'status') {
@@ -43,7 +43,7 @@ if ($a === 'status') {
     $db->commit();
 } elseif ($a === 'check') {
     $k = (string)($b['k'] ?? '');
-    if (!in_array($k, CONTROLES, true)) json_out(['error' => 'Contrôle inconnu.'], 400);
+    if (!in_array($k, ['0', '1', '2', '3'], true)) json_out(['error' => 'Contrôle inconnu.'], 400);
     $db->prepare('REPLACE INTO controles (pub_id, cle, ok, par_nom, maj_le) VALUES (?, ?, ?, ?, ?)')
         ->execute([$id, $k, !empty($b['v']) ? 1 : 0, $u['nom'], now_iso()]);
 } else {
