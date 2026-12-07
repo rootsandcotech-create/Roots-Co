@@ -43,7 +43,7 @@ if ($a === 'status') {
     $db->commit();
 } elseif ($a === 'check') {
     $k = (string)($b['k'] ?? '');
-    if (!in_array($k, ['0', '1', '2', '3'], true)) json_out(['error' => 'Contrôle inconnu.'], 400);
+    if (!in_array($k, ['0', '1', '2', '3', 'ok'], true)) json_out(['error' => 'Contrôle inconnu.'], 400);
     $db->prepare('REPLACE INTO controles (pub_id, cle, ok, par_nom, maj_le) VALUES (?, ?, ?, ?, ?)')
         ->execute([$id, $k, !empty($b['v']) ? 1 : 0, $u['nom'], now_iso()]);
 } else {
