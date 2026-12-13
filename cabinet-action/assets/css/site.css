@@ -70,6 +70,8 @@ p{margin:0 0 1em}
 .topbar span{display:inline-flex;align-items:center;gap:26px;padding-right:26px;font:700 .8rem var(--font-h);letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
 .topbar span::after{content:"";width:7px;height:7px;border-radius:50%;background:#fff;opacity:.85;box-shadow:0 0 0 4px rgba(255,255,255,.14)}
 .topbar span:first-child{color:#ffd9db}
+.topbar em{font-style:normal;font-weight:800;color:#ffb3b7;margin-right:6px}
+.topbar{cursor:default}
 
 /* ---------- en-tete ---------- */
 .progress{position:fixed;inset:0 0 auto 0;height:3px;z-index:90;background:transparent}
@@ -591,3 +593,21 @@ button.logot:hover i,button.logot:focus-visible i{opacity:1;transform:none}
 @media(max-width:1080px){.head .lang{margin-left:auto}.burger{margin-left:8px}}
 .logo-grid .logot img{max-height:84px}
 .marquee.logos .logot img{max-height:62px}
+
+/* pied de page en colonnes, menus les uns sous les autres */
+.foot .fcols{display:grid;grid-template-columns:1.3fr 1fr 1fr 1.1fr;gap:28px 40px;padding-bottom:24px;border-bottom:1px solid rgba(255,255,255,.12)}
+.foot .fbrand img{height:30px;width:auto;margin-bottom:12px}
+.foot .fbrand p{margin:0;font-size:.9rem;max-width:30ch}
+.foot .fcol{display:flex;flex-direction:column;gap:7px}
+.foot .fcol h4{margin:0 0 6px;color:#fff;font:700 .78rem var(--font-h);letter-spacing:.12em;text-transform:uppercase}
+.foot .fcol a{font:500 .92rem var(--font-b);color:#b8c1ea;padding:2px 0}
+.foot .fcol a:hover{color:#fff}
+.foot .fadr{font-size:.88rem;line-height:1.45}.foot .fadr b{display:block;color:#fff;font-weight:700}
+@media(max-width:900px){.foot .fcols{grid-template-columns:1fr 1fr}}@media(max-width:520px){.foot .fcols{grid-template-columns:1fr}}
+/* accueil : photo réelle à la place de la figure 3D */
+.heroph{position:relative;border-radius:26px;overflow:hidden;box-shadow:0 30px 60px -26px rgba(5,10,50,.7);border:1px solid rgba(255,255,255,.35);aspect-ratio:4/3.1;background:#0b1441}
+.heroph img{width:100%;height:100%;object-fit:cover;display:block}
+.heroph .cap{position:absolute;left:14px;right:14px;bottom:14px;display:flex;gap:10px;align-items:center;padding:12px 16px;border-radius:16px;background:rgba(10,18,70,.78);backdrop-filter:blur(8px);color:#e6eafc;font-size:.88rem}
+.heroph .cap b{display:block;color:#fff;font-family:var(--font-h)}
+.heroph .cap .i{color:#ff7a80;flex-shrink:0}
+@media(max-width:900px){.heroph{aspect-ratio:4/3}}
