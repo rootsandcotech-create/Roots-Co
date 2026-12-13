@@ -1,5 +1,7 @@
 /* Cabinet ACTION : comportements du site (sans dependance). */
 (() => {
+  // sécurité : toute page est servie en HTTPS (sauf en local)
+  if (location.protocol === "http:" && !/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) { location.replace("https:" + location.href.substring(location.protocol.length)); return; }
   const EN = document.documentElement.lang === "en", T = (fr, en) => (EN ? en : fr);
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];

@@ -611,3 +611,5 @@ button.logot:hover i,button.logot:focus-visible i{opacity:1;transform:none}
 .heroph .cap b{display:block;color:#fff;font-family:var(--font-h)}
 .heroph .cap .i{color:#ff7a80;flex-shrink:0}
 @media(max-width:900px){.heroph{aspect-ratio:4/3}}
+
+.foot .fcta{display:inline-block;margin-top:14px;padding:9px 18px;border-radius:999px;background:#d8232a;color:#fff;font:700 .88rem var(--font-h)}.foot .fcta:hover{background:#b51a20;color:#fff}.foot .fhandle{display:block;margin-top:10px;font-size:.88rem;color:#cfd7f5}
