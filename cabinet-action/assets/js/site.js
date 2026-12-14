@@ -202,8 +202,8 @@
   /* assistant de contact */
   const wiz = $("[data-wiz]");
   if (wiz) {
-    const OFFICES = { Togo: { wa: "22890043386", name: "Lomé" }, "Bénin": { wa: "2290166046363", name: "Cotonou" }, Niger: { wa: "22792046363", name: "Niamey" } };
-    const MAIL = "padesouzap@cabinet-action.com", COUNTRY_EN = { "Bénin": "Benin" };
+    const OFFICES = { Togo: { name: "Lomé" }, "Bénin": { name: "Cotonou" }, Niger: { name: "Niamey" } };
+    const MAIL = "contact@cabinet-action.com", COUNTRY_EN = { "Bénin": "Benin" };
     const st = { who: "", needs: new Set(), country: "Togo", timing: "" };
     const steps = $$(".wstep", wiz), barEl = $(".wiz-top .bar i", wiz), lab = $(".wiz-top small", wiz);
     let cur = 0;
@@ -224,7 +224,7 @@
       $("[data-recap]", wiz).textContent = text();
       const sl = $("[data-sel-list]", wiz); const sel = getSel();
       sl.innerHTML = sel.map((s) => `<span>${s.name}<button type="button" data-rm="${s.id}" aria-label="${T("Retirer", "Remove")}">${ICON("x")}</button></span>`).join("");
-      $("[data-wa-label]", wiz).textContent = `WhatsApp ${OFFICES[st.country].name}`;
+      
     };
     wiz.addEventListener("click", (e) => {
       const opt = e.target.closest(".opt");
@@ -240,7 +240,6 @@
       const send = e.target.closest("[data-send]");
       if (send) {
         const t = text(), kind = send.dataset.send, ok = $(".ok", wiz);
-        if (kind === "wa") open(`https://wa.me/${OFFICES[st.country].wa}?text=${encodeURIComponent(t)}`, "_blank", "noopener");
         if (kind === "mail") location.href = `mailto:${MAIL}?subject=${encodeURIComponent(T("Prise de contact depuis le site", "Enquiry from the website"))}&body=${encodeURIComponent(t)}`;
         if (kind === "copy") { navigator.clipboard?.writeText(t); ok.textContent = T("Message copié. Vous pouvez le coller où vous voulez.", "Message copied. You can paste it wherever you like."); ok.classList.add("on"); }
       }
