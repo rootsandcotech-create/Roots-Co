@@ -30,11 +30,19 @@
 
   /* en-tete, barre de progression, menu mobile */
   const head = $(".head"), bar = $(".progress i");
-  const onScroll = () => {
+  let docH = 0, ticking = false;
+  const measure = () => { docH = Math.max(1, document.documentElement.scrollHeight - innerHeight); };
+  const paint = () => {
+    ticking = false;
     head && head.classList.toggle("scrolled", scrollY > 8);
-    if (bar) bar.style.width = (scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight)) * 100 + "%";
+    if (bar) bar.style.transform = `scaleX(${Math.min(1, scrollY / docH)})`;
   };
-  addEventListener("scroll", onScroll, { passive: true }); onScroll();
+  const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(paint); } };
+  measure(); paint();
+  addEventListener("scroll", onScroll, { passive: true });
+  addEventListener("resize", () => { measure(); onScroll(); }, { passive: true });
+  addEventListener("load", () => { measure(); paint(); });
+  if ("ResizeObserver" in window) new ResizeObserver(measure).observe(document.body);
   $(".burger")?.addEventListener("click", () => document.body.classList.toggle("menu"));
   $$(".nav a").forEach((a) => a.addEventListener("click", () => document.body.classList.remove("menu")));
 
@@ -53,10 +61,10 @@
   $$("[data-count]").forEach((el) => { el.prepend(document.createTextNode("0")); co.observe(el); });
 
   /* halo qui suit la souris sur les cartes */
-  $$(".card").forEach((c) => c.addEventListener("pointermove", (e) => { const r = c.getBoundingClientRect(); c.style.setProperty("--mx", e.clientX - r.left + "px"); c.style.setProperty("--my", e.clientY - r.top + "px"); }));
+  if (matchMedia("(hover: hover)").matches) $$(".card").forEach((c) => { let raf = 0, ev; c.addEventListener("pointermove", (e) => { ev = e; if (raf) return; raf = requestAnimationFrame(() => { raf = 0; const r = c.getBoundingClientRect(); c.style.setProperty("--mx", ev.clientX - r.left + "px"); c.style.setProperty("--my", ev.clientY - r.top + "px"); }); }, { passive: true }); });
 
   /* bandeaux defilants : on double le contenu */
-  $$(".marquee .track, .film .track, .topbar .track").forEach((t) => { t.innerHTML += t.innerHTML; });
+  $$(".marquee .track, .film .track").forEach((t) => { t.innerHTML += t.innerHTML; });
 
   /* onglets (expertises de l'accueil) */
   $$("[data-tabs]").forEach((root) => {
@@ -102,6 +110,9 @@
     if (reduce) { vid.pause(); vid.removeAttribute("autoplay"); }
     const sync = () => { vctl.innerHTML = ICON(vid.paused ? "play" : "pause"); vctl.setAttribute("aria-label", vid.paused ? T("Lancer la vidéo", "Play the video") : T("Mettre la vidéo en pause", "Pause the video")); };
     vctl.addEventListener("click", () => { vid.paused ? vid.play() : vid.pause(); sync(); });
+    let userPaused = reduce;
+    vctl.addEventListener("click", () => { userPaused = vid.paused; });
+    new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { if (!userPaused) vid.play().catch(() => {}); } else vid.pause(); sync(); }), { threshold: 0.05 }).observe(vid);
     sync();
   }
 
