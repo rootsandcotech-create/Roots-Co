@@ -368,7 +368,7 @@ if (confirmBtn) confirmBtn.addEventListener('click', function () {
       errBox.hidden = false;
       errBox.innerHTML = 'L&rsquo;envoi automatique n&rsquo;est pas encore disponible. '
         + '<a href="' + mailHref + '">Cliquez ici pour nous envoyer votre commande par e-mail</a>, '
-        + 'ou appelez/&eacute;crivez sur WhatsApp au +229 99 56 52 52.';
+        + 'ou appelez/&eacute;crivez sur WhatsApp au +229 01 99 56 52 52.';
     }
     return;
   }
@@ -383,7 +383,7 @@ if (confirmBtn) confirmBtn.addEventListener('click', function () {
     if (!ok) {
       if (errBox) {
         errBox.hidden = false;
-        errBox.textContent = 'Envoi impossible pour le moment. Réessayez, ou appelez/écrivez sur WhatsApp au +229 99 56 52 52.';
+        errBox.textContent = 'Envoi impossible pour le moment. Réessayez, ou appelez/écrivez sur WhatsApp au +229 01 99 56 52 52.';
       }
       return;
     }

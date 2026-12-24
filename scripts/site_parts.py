@@ -14,7 +14,7 @@ def b64(s):
     return base64.b64encode(s.encode("utf-8")).decode("ascii")
 
 EMAIL = "contact@roots-co.fr"
-PHONES = ["+228 93 07 87 87", "+229 99 56 52 52"]
+PHONES = ["+228 93 07 87 87", "+229 01 99 56 52 52"]
 WA_BASE = "https://wa.me/22999565252"
 
 ICON_MAIL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>'

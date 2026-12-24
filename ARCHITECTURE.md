@@ -367,7 +367,7 @@ Six points bloquants remontes par l'equipe apres test de www.roots-co.fr, tous t
   aux prix **HT uniquement** (boutique, panier, assistant, admin), a partir des vrais prix HT fournis par
   Wilfried. `catalogue.html` : suppression des produits fictifs et photos generiques reutilisees (Dell Vostro,
   Dell Latitude, HP 250, ThinkBook...), remplaces par de vrais produits du catalogue avec leurs vraies photos.
-  Numero WhatsApp unifie sur tout le site (+229 99 56 52 52).
+  Numero WhatsApp unifie sur tout le site (+229 01 99 56 52 52).
 - 2026-09-11 (suite) : 22 produits HP et Lenovo ajoutes au catalogue (`boutique.html` + `assets/catalog-hp-lenovo.sql`),
   a partir du fichier Excel de Wilfried, avec de vraies photos officielles retrouvees sur les sites HP et
   Lenovo (voir section "Catalogue HP et Lenovo"). Boutique passee de 22 a 44 references, page devenue
@@ -381,7 +381,7 @@ Six points bloquants remontes par l'equipe apres test de www.roots-co.fr, tous t
   retire partout (voir "Palette de couleurs"). Police unifiee sur EB Garamond, titres et texte (voir
   "Typographie"). Numero de telephone corrige dans le message "envoi automatique pas encore disponible" et
   dans le message d'echec d'envoi (`assets/shop.js`) : utilisaient encore l'ancien numero Togo, remplaces par
-  le numero WhatsApp actif +229 99 56 52 52. 27 references produits renommees vers les codes d'identification
+  le numero WhatsApp actif +229 01 99 56 52 52. 27 references produits renommees vers les codes d'identification
   officiels `RTS_2026360XXX` fournis par Wilfried (voir "References produits"), 16 gardent leur ancienne
   reference faute de code connu. Decouvert et documente : un push trop rapide apres un autre fait echouer le
   deploiement GitHub Pages (deploiement concurrent refuse), ce qui explique pourquoi certains changements du
